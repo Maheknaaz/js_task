@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Three - Sales Tracker</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #f0f4f8, #d9e2ec);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        input[type="number"] {
+            width: calc(100% - 100px);
+            padding: 10px;
+            margin-right: 10px;
+            border-radius: 6px;
+            border: 2px solid #ccc;
+            transition: border-color 0.3s ease;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #errorMsg {
+            color: #e74c3c;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .invalid {
+            border-color: #e74c3c;
+        }
+
+        .valid {
+            border-color: #2ecc71;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            background: #ecf0f1;
+            margin-bottom: 5px;
+            padding: 8px;
+            border-radius: 6px;
+            transition: transform 0.2s ease;
+        }
+
+        li:hover {
+            transform: scale(1.02);
+        }
+
+        .result-box {
+            background: #f7f9fb;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .result-box p {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Task</h2>
+        <p>Enter sale prices above the original price to track total sales and profit.</p>
+        <p>Original Product Price: ₹<span id="originalPrice">100</span></p>
+
+        <div style="display: flex; align-items: center;">
+            <input type="number" id="salePriceInput" placeholder="Enter Sale Price *">
+            <button onclick="addSalePrice()">Submit</button>
+        </div>
+        <p id="errorMsg"></p>
+
+        <h3>📋 Output Result:</h3>
+        <p>Sold Price List:</p>
+        <ul id="soldPriceList"></ul>
+
+        <div class="result-box">
+            <p>Total Sold Price: ₹<span id="totalSoldPrice">0</span></p>
+            <p>Total Profit: ₹<span id="totalProfit">0</span></p>
+        </div>
+    </div>
+
+    <script>
+        const originalPrice = 100;
+        let soldPrices = [];
+
+        function addSalePrice() {
+            const saleInput = document.getElementById("salePriceInput");
+            const salePrice = Number(saleInput.value);
+            const errorMsg = document.getElementById("errorMsg");
+
+            errorMsg.textContent = "";
+            saleInput.classList.remove("invalid", "valid");
+
+            if (saleInput.value === "") {
+                errorMsg.textContent = "Please enter a sale price!";
+                saleInput.classList.add("invalid");
+                return;
+            }
+
+            if (salePrice <= originalPrice) {
+                errorMsg.textContent = `Sale price must be greater than original price (₹${originalPrice})`;
+                saleInput.classList.add("invalid");
+                return;
+            }
+
+            saleInput.classList.add("valid");
+            soldPrices.push(salePrice);
+            displaySoldPrices();
+            calculateTotals();
+            saleInput.value = "";
+        }
+
+        function displaySoldPrices() {
+            const list = document.getElementById("soldPriceList");
+            list.innerHTML = "";
+
+            soldPrices.forEach(price => {
+                const li = document.createElement("li");
+                li.textContent = `₹${price}`;
+                list.appendChild(li);
+            });
+        }
+
+        function calculateTotals() {
+            const totalSold = soldPrices.reduce((sum, price) => sum + price, 0);
+            const totalProfit = soldPrices.reduce((sum, price) => sum + (price - originalPrice), 0);
+
+            document.getElementById("totalSoldPrice").textContent = totalSold;
+            document.getElementById("totalProfit").textContent = totalProfit;
+        }
+    </script>
+</body>
+</html>
